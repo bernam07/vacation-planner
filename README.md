@@ -1,26 +1,41 @@
-# Plano — calendário e férias
+# ClearDay — Calendar & Vacation Planner
 
-Calendário pessoal em português, instalável como PWA e utilizável offline depois da primeira visita. Os dados ficam guardados localmente no browser.
+Personal calendar and multi-year vacation planner built with **Angular 22** (Signals + `OnPush` + PWA) and **Firebase** (Google Sign-In + Cloud Firestore + Firebase Hosting).
 
-## Executar
+**Live App:** [https://clearday-pt.web.app](https://clearday-pt.web.app)
 
-Na pasta do projeto, inicia um servidor local:
+## Features
+
+- **Main Calendar:** Month, Week, and Agenda views, live event search, recurring events (`daily`, `weekly`, `monthly` with end-of-month clamping, `yearly`), overnight event splitting, schedule conflict detection, custom color-coded categories (with drag-and-drop reordering), and keyboard shortcuts (`N` new event, `T` today, `1`/`2`/`3` switch views).
+- **Multi-Year Vacation Planner:** Independent vacation & office closure allowances per year, Shift+Click range selection, grouped consecutive time-off stretches, per-day notes, one-click **Approve all**, automatic long-weekend bridge ideas, and configurable Portugal holidays (national holidays + optional Carnival & municipal holiday).
+- **Automatic Calendar Sync:** Approved vacations and office closure days sync automatically into the main calendar.
+- **Firebase Cloud Sync:** Private per-user data under `/users/{uid}/...` with real-time `onSnapshot` sync across devices, automatic first-login migration from `localStorage`, and offline local mode fallback.
+- **Portability & Themes:** Export `.ics` (iCalendar), Export/Import `.json` backups, and Dark / Light / System themes.
+
+## Local Development
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm start
 ```
 
-Abre [http://localhost:8000](http://localhost:8000). O service worker e a instalação PWA não funcionam ao abrir o HTML diretamente como ficheiro; precisam de `localhost` ou de um site servido por HTTPS. Em iPhone/iPad, abre o site no Safari e escolhe **Partilhar → Adicionar ao ecrã principal**.
+Open `http://localhost:4200`.
 
-## Calendário
+## Tests & Production Build
 
-- Usa as setas para navegar mês a mês e seleciona um dia para ver a agenda.
-- Cria eventos com hora de início e duração (10/30 minutos, 1–8 horas ou duração personalizada), ou marca **Dia inteiro**.
-- Cria, renomeia, recolore, reordena e oculta categorias. As categorias base são Feriados (laranja), Personal (verde), Trabalho (azul escuro), Férias e Office closure.
-- Os feriados nacionais portugueses são gerados para cada ano. Feriados municipais e o Carnaval não estão incluídos.
+```bash
+npm test
+npm run build
+```
 
-## Planeador de férias
+## Firebase Hosting & Backend
 
-A aba **Planeador de férias** mantém o planeamento para 2027, com saldo inicial de 22 dias de férias e 5 dias de office closure (ambos editáveis). Marca os dias pretendidos e seleciona **Aprovar** quando cada dia for aprovado: esse dia passa automaticamente para o calendário principal como evento de dia inteiro da categoria **Férias**. Retirar a aprovação ou remover o dia do planeamento também remove o evento sincronizado.
+- **Hosting Site:** `clearday-pt` (`https://clearday-pt.web.app`)
+- **Auth:** Google Sign-In (`firebase.json`)
+- **Firestore:** Standard Edition in `eur3` with strict owner-only rules in [firestore.rules](firestore.rules)
 
-O planeador mantém os dados antigos guardados na versão anterior da app e migra-os automaticamente na primeira abertura da versão nova.
+Deploy everything (Hosting + Firestore rules + Auth):
+
+```bash
+npm run deploy
+```
